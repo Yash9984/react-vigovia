@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Itinerary Generator Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #f9f9f9;
+        }
+        .test-section h3 {
+            color: #555;
+            margin-top: 0;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .app-link {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+        .app-link:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Itinerary Generator - Test Page</h1>
+        
+        <div class="test-section">
+            <h3>Application Status</h3>
+            <div id="status" class="status info">Checking application status...</div>
+            <button onclick="checkStatus()">Refresh Status</button>
+        </div>
+
+        <div class="test-section">
+            <h3>Quick Access</h3>
+            <a href="http://localhost:3000" class="app-link" target="_blank">
+                🎯 Open Itinerary Generator App
+            </a>
+        </div>
+
+        <div class="test-section">
+            <h3>Test Instructions</h3>
+            <ol>
+                <li><strong>Open the app</strong> by clicking the link above</li>
+                <li><strong>Test the form</strong> by filling out the travel details</li>
+                <li><strong>Use demo data</strong> by clicking "Load Demo Data" button</li>
+                <li><strong>Generate PDF</strong> by clicking "Get My Itinerary"</li>
+                <li><strong>Verify download</strong> - PDF should download automatically</li>
+            </ol>
+        </div>
+
+        <div class="test-section">
+            <h3>Features to Test</h3>
+            <ul>
+                <li>✅ Form validation (try submitting empty form)</li>
+                <li>✅ Date validation (end date after start date)</li>
+                <li>✅ Interest selection (at least one required)</li>
+                <li>✅ Real-time preview updates</li>
+                <li>✅ PDF generation and download</li>
+                <li>✅ Mobile responsiveness</li>
+                <li>✅ Demo data loading</li>
+            </ul>
+        </div>
+
+        <div class="test-section">
+            <h3>Expected Behavior</h3>
+            <div class="status success">
+                <strong>✅ Form should:</strong> Validate inputs, show error messages, update preview in real-time
+            </div>
+            <div class="status success">
+                <strong>✅ PDF should:</strong> Generate with personalized content, include daily itinerary, download automatically
+            </div>
+            <div class="status success">
+                <strong>✅ UI should:</strong> Be responsive, have smooth animations, look professional
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function checkStatus() {
+            const statusDiv = document.getElementById('status');
+            statusDiv.textContent = 'Checking...';
+            statusDiv.className = 'status info';
+            
+            fetch('http://localhost:3000')
+                .then(response => {
+                    if (response.ok) {
+                        statusDiv.textContent = '✅ Application is running successfully!';
+                        statusDiv.className = 'status success';
+                    } else {
+                        statusDiv.textContent = '❌ Application returned an error';
+                        statusDiv.className = 'status error';
+                    }
+                })
+                .catch(error => {
+                    statusDiv.textContent = '❌ Application is not running or not accessible';
+                    statusDiv.className = 'status error';
+                });
+        }
+
+        // Check status on page load
+        window.onload = checkStatus;
+    </script>
+</body>
+</html>
+
